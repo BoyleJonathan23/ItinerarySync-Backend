@@ -1,0 +1,96 @@
+@baseUrl = http://localhost:8081/api
+
+### 1. Create a valid Vacation (Expect: 201 Created)
+POST {{baseUrl}}/vacations
+Content-Type: application/json
+
+{
+  "title": "Hocking Hills Cabin Trip",
+  "hotel": "Cedar Falls Lodge",
+  "startDate": "2027-05-10",
+  "endDate": "2027-05-15"
+}
+
+### 2. List all Vacations (Expect: 200 OK)
+GET {{baseUrl}}/vacations
+
+### 3. Search Vacations by title or hotel (Expect: 200 OK, case-insensitive match)
+GET {{baseUrl}}/vacations?search=cedar
+
+### 4. Get Vacation by ID (Expect: 200 OK — verify ID 1 matches your created row)
+GET {{baseUrl}}/vacations/1
+
+### 5. Create a valid Excursion inside the Vacation window (Expect: 201 Created)
+POST {{baseUrl}}/vacations/1/excursions
+Content-Type: application/json
+
+{
+  "title": "Old Man's Cave Hike",
+  "date": "2027-05-12"
+}
+
+### 6. List Excursions for Vacation 1 (Expect: 200 OK)
+GET {{baseUrl}}/vacations/1/excursions
+
+### 7. Update Excursion 1 (Expect: 200 OK)
+PUT {{baseUrl}}/excursions/1
+Content-Type: application/json
+
+{
+  "title": "Ash Cave & Old Man's Cave Hike",
+  "date": "2027-05-13"
+}
+
+### 8. Update Vacation 1 dates while keeping Excursion inside window (Expect: 200 OK)
+PUT {{baseUrl}}/vacations/1
+Content-Type: application/json
+
+{
+  "title": "Hocking Hills Cabin Trip",
+  "hotel": "Cedar Falls Lodge",
+  "startDate": "2027-05-11",
+  "endDate": "2027-05-15"
+}
+
+### 9. Invalid Vacation Dates: endDate before startDate (Expect: 400 Bad Request)
+POST {{baseUrl}}/api/vacations
+Content-Type: application/json
+
+{
+  "title": "Backwards Trip",
+  "hotel": "Test Inn",
+  "startDate": "2027-06-10",
+  "endDate": "2027-06-05"
+}
+
+### 10. Invalid Excursion Date: outside parent Vacation range (Expect: 400 Bad Request)
+POST {{baseUrl}}/vacations/1/excursions
+Content-Type: application/json
+
+{
+  "title": "Too Early Hike",
+  "date": "2027-05-01"
+}
+
+### 11. Shrink Vacation Dates past an existing Excursion (Expect: 400 Bad Request)
+PUT {{baseUrl}}/vacations/1
+Content-Type: application/json
+
+{
+  "title": "Hocking Hills Cabin Trip",
+  "hotel": "Cedar Falls Lodge",
+  "startDate": "2027-05-14",
+  "endDate": "2027-05-15"
+}
+
+### 12. Delete Protection: Delete Vacation while Excursion still exists (Expect: 400 Bad Request)
+DELETE {{baseUrl}}/vacations/1
+
+### 13. Non-existent ID Lookup (Expect: 404 Not Found)
+GET {{baseUrl}}/vacations/999
+
+### 14. Clean Teardown: Delete Excursion first, then Vacation (Both Expect: 204 No Content)
+DELETE {{baseUrl}}/excursions/1
+
+###
+DELETE {{baseUrl}}/vacations/1
