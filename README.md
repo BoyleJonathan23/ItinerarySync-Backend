@@ -14,8 +14,8 @@
 
 This Spring Boot 3 REST API is containerized with a multi-stage **Dockerfile** and deployed on **Render**, connected over SSL to a **Neon Serverless PostgreSQL** database.
 
-* **Live API URL:** `https://<your-render-url>.onrender.com`
-* **Health / Data Check:** `GET https://<your-render-url>.onrender.com/api/vacations`
+* **Live API URL:** `https://itinerarysync-api.onrender.com`
+* **Health / Data Check:** `GET https://itinerarysync-api.onrender.com/api/vacations`
 
 > **Cold Starts:** Hosted on Render's Free tier, so the initial request after 15 minutes of inactivity may take ~30–60 seconds to wake the service.
 
