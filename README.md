@@ -1,5 +1,14 @@
 ## 🚀 Live Deployment (Render + Neon PostgreSQL)
 
+![Java](https://img.shields.io/badge/Java_17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot_3-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
+![Neon](https://img.shields.io/badge/Neon_DB-00E599?style=for-the-badge&logo=neon&logoColor=black)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+[![Live on Render](https://img.shields.io/badge/Live_on_Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://<your-render-url>.onrender.com/api/vacations)
+
+
+
 > **Android Client:** This API powers the offline-first ItinerarySync Android app (Java, Room, Retrofit) — view the mobile client repository here: **[ItinerarySync](https://github.com/BoyleJonathan23/ItinerarySync)**
 
 
