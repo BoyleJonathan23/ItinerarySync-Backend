@@ -10,4 +10,4 @@ FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar
 EXPOSE 8081
-ENTRYPOINT ["java", "-Xmx350m", "-Dserver.port=${PORT:8081}", "-jar", "app.jar"]
+ENTRYPOINT ["java", "-Xmx350m", "-jar", "app.jar"]
