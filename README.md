@@ -1,33 +1,32 @@
-#### Spring Boot Backend `README.md`
-In your Spring Boot repository, add a concise `README.md` documenting the API contract, domain validation, and local setup:
+## 🚀 Live Deployment (Render + Neon PostgreSQL)
 
-# ItinerarySync Backend API
+> **Android Client:** This API powers the offline-first ItinerarySync Android app (Java, Room, Retrofit) — view the mobile client repository here: **[ItinerarySync](https://github.com/BoyleJonathan23/ItinerarySync)**
 
-> **Companion Android App:** [ItinerarySync Android Client (Java + Room + Retrofit)](https://github.com/BoyleJonathan23/ItinerarySync)
 
-RESTful backend built with **Java, Spring Boot, Spring Data JPA, and PostgreSQL** powering cloud persistence and synchronization for the ItinerarySync Android client.
+This Spring Boot 3 REST API is containerized with a multi-stage **Dockerfile** and deployed on **Render**, connected over SSL to a **Neon Serverless PostgreSQL** database.
 
-```markdown
-# ItinerarySync Backend API
+* **Live API URL:** `https://<your-render-url>.onrender.com`
+* **Health / Data Check:** `GET https://<your-render-url>.onrender.com/api/vacations`
 
-RESTful backend built with **Java, Spring Boot, Spring Data JPA, and PostgreSQL** powering cloud persistence and synchronization for the ItinerarySync Android client.
+> **Cold Starts:** Hosted on Render's Free tier, so the initial request after 15 minutes of inactivity may take ~30–60 seconds to wake the service.
 
-## Key Features & Architecture
-* **Layered Architecture:** Clean separation between REST controllers, transactional service logic, JPA repositories, and DTOs.
-* **Domain Integrity Enforcement:** Prevents deletion of parent vacations that still have active child excursions (`InvalidItineraryException` mapped to `HTTP 400 Bad Request`), maintaining strict validation parity with the Android client.
-* **Endpoints:**
-  * `GET /api/vacations` — Retrieve all vacations
-  * `POST /api/vacations` — Create a new vacation
-  * `PUT /api/vacations/{id}` — Update an existing vacation
-  * `DELETE /api/vacations/{id}` — Delete a vacation (requires 0 attached excursions)
-  * `GET /api/vacations/{vacationId}/excursions` — Retrieve excursions for a vacation
-  * `POST /api/vacations/{vacationId}/excursions` — Create an excursion under a vacation
-  * `PUT /api/excursions/{id}` — Update an excursion
-  * `DELETE /api/excursions/{id}` — Delete an excursion
+### Environment Variables
 
-## Local Setup
-1. Create a PostgreSQL database named `itinerary_sync` (or match your `application.properties` datasource URL).
-2. Configure `spring.datasource.username` and `spring.datasource.password` in `src/main/resources/application.properties` (or via environment variables).
-3. Run the application on port `8081`:
-   ```bash
-   ./mvnw spring-boot:run
+The application is configured via environment variables (no hardcoded credentials):
+
+| Variable | Description | Example |
+| :--- | :--- | :--- |
+| `SPRING_DATASOURCE_URL` | Neon JDBC URL with SSL enforced | `jdbc:postgresql://<host>/<db>?sslmode=require` |
+| `SPRING_DATASOURCE_USERNAME` | PostgreSQL role name | `neondb_owner` |
+| `SPRING_DATASOURCE_PASSWORD` | PostgreSQL password | `********` |
+| `PORT` | HTTP server port (bound by Render) | `8081` |
+
+### Docker Build & Run (Local)
+
+```bash
+docker build -t itinerarysync-backend .
+docker run -p 8081:8081 \
+  -e SPRING_DATASOURCE_URL="jdbc:postgresql://<host>/<db>?sslmode=require" \
+  -e SPRING_DATASOURCE_USERNAME="<user>" \
+  -e SPRING_DATASOURCE_PASSWORD="<password>" \
+  itinerarysync-backend
